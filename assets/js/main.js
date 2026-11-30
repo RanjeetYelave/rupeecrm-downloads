@@ -1,6 +1,7 @@
 /**
- * RupeeCRM Official Download Center — Client Application
- * Dynamic platform detection, release metadata loader, and interactive UI logic.
+ * RupeeCRM Official Website & Download Center — Client Application
+ * Dynamic platform detection, release metadata loader, interactive showcase tabs,
+ * pricing EMI calculator, and enquiry modals.
  */
 
 (function () {
@@ -8,6 +9,25 @@
 
   // State
   let releasesData = null;
+
+  // Pricing Matrix with Exact Pre-Calculated No-Cost EMI
+  const pricingData = {
+    bronze: {
+      upfront: { amount: "4,999", period: "one-time payment", note: "1 Year application licence" },
+      emi3: { amount: "1,666.33", period: "/ month for 3 months", note: "3 × ₹1,666.33 No-Cost EMI" },
+      emi6: { amount: "833.17", period: "/ month for 6 months", note: "6 × ₹833.17 No-Cost EMI" }
+    },
+    silver: {
+      upfront: { amount: "9,999", period: "one-time payment", note: "3 Year application licence" },
+      emi3: { amount: "3,333", period: "/ month for 3 months", note: "3 × ₹3,333.00 No-Cost EMI" },
+      emi6: { amount: "1,666.50", period: "/ month for 6 months", note: "6 × ₹1,666.50 No-Cost EMI" }
+    },
+    gold: {
+      upfront: { amount: "14,999", period: "pay once, use forever", note: "Lifetime application licence" },
+      emi3: { amount: "4,999.67", period: "/ month for 3 months", note: "3 × ₹4,999.67 No-Cost EMI" },
+      emi6: { amount: "2,499.83", period: "/ month for 6 months", note: "6 × ₹2,499.83 No-Cost EMI" }
+    }
+  };
 
   // DOM Elements
   const winCard = document.getElementById('win-download-card');
@@ -34,7 +54,7 @@
     return 'other';
   }
 
-  // Format Date (e.g. November 25, 2026)
+  // Format Date (e.g. Nov 28, 2026)
   function formatDate(isoStr) {
     if (!isoStr) return 'Recent';
     try {
@@ -53,57 +73,6 @@
     setTimeout(() => {
       toast.classList.remove('show');
     }, 2800);
-  }
-
-  // Safe markdown text renderer for release notes
-  function renderSafeMarkdown(md) {
-    if (!md) return '';
-    const lines = md.split('\n');
-    let html = '';
-    let inList = false;
-
-    lines.forEach(line => {
-      const trimmed = line.trim();
-      if (!trimmed) {
-        if (inList) { html += '</ul>'; inList = false; }
-        return;
-      }
-      if (trimmed.startsWith('### ')) {
-        if (inList) { html += '</ul>'; inList = false; }
-        html += `<h4 style="font-size:15px; font-weight:700; margin:12px 0 6px;">${escapeHtml(trimmed.slice(4))}</h4>`;
-      } else if (trimmed.startsWith('## ')) {
-        if (inList) { html += '</ul>'; inList = false; }
-        html += `<h3 style="font-size:16px; font-weight:700; margin:16px 0 8px; color:var(--brand-primary);">${escapeHtml(trimmed.slice(3))}</h3>`;
-      } else if (trimmed.startsWith('# ')) {
-        if (inList) { html += '</ul>'; inList = false; }
-        html += `<h2 style="font-size:18px; font-weight:800; margin:20px 0 10px;">${escapeHtml(trimmed.slice(2))}</h2>`;
-      } else if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
-        if (!inList) { html += '<ul style="padding-left:20px; margin:8px 0;">'; inList = true; }
-        html += `<li style="margin-bottom:4px;">${formatInlineCode(escapeHtml(trimmed.slice(2)))}</li>`;
-      } else if (trimmed.startsWith('---')) {
-        if (inList) { html += '</ul>'; inList = false; }
-        html += '<hr style="border:none; border-top:1px solid var(--border-subtle); margin:16px 0;">';
-      } else {
-        if (inList) { html += '</ul>'; inList = false; }
-        html += `<p style="margin-bottom:8px;">${formatInlineCode(escapeHtml(trimmed))}</p>`;
-      }
-    });
-
-    if (inList) html += '</ul>';
-    return html;
-  }
-
-  function escapeHtml(str) {
-    return str
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#039;');
-  }
-
-  function formatInlineCode(str) {
-    return str.replace(/`([^`]+)`/g, '<code style="background:var(--bg-card-subtle); padding:2px 6px; border-radius:4px; font-family:var(--font-mono); font-size:12px; border:1px solid var(--border-light);">$1</code>');
   }
 
   // Populate Release Data into UI
@@ -125,168 +94,225 @@
     // Windows
     if (latest.windows && latest.windows.available) {
       if (winVersionSpan) winVersionSpan.textContent = `v${version}`;
-      if (winSizeSpan) winSizeSpan.textContent = latest.windows.size || '323.6 MB';
+      if (winSizeSpan) winSizeSpan.textContent = `~${latest.windows.size}`;
       if (winDateSpan) winDateSpan.textContent = dateFormatted;
-      if (winBtn) {
-        winBtn.href = latest.windows.url;
-        winBtn.classList.remove('disabled');
-      }
-      if (winHashSpan && latest.windows.sha256) {
-        winHashSpan.textContent = latest.windows.sha256;
-      }
+      if (winHashSpan && latest.windows.sha256) winHashSpan.textContent = latest.windows.sha256;
+      if (winBtn && latest.windows.url) winBtn.href = latest.windows.url;
     }
 
-    // macOS Apple Silicon
+    // macOS
     if (latest.mac_arm64 && latest.mac_arm64.available) {
       if (macVersionSpan) macVersionSpan.textContent = `v${version}`;
-      if (macSizeSpan) macSizeSpan.textContent = latest.mac_arm64.size || '368.4 MB';
+      if (macSizeSpan) macSizeSpan.textContent = `~${latest.mac_arm64.size}`;
       if (macDateSpan) macDateSpan.textContent = dateFormatted;
-      if (macBtn) {
-        macBtn.href = latest.mac_arm64.url;
-        macBtn.classList.remove('disabled');
-      }
-      if (macHashSpan && latest.mac_arm64.sha256) {
-        macHashSpan.textContent = latest.mac_arm64.sha256;
-      }
+      if (macHashSpan && latest.mac_arm64.sha256) macHashSpan.textContent = latest.mac_arm64.sha256;
+      if (macBtn && latest.mac_arm64.url) macBtn.href = latest.mac_arm64.url;
     }
 
-    // Hero primary action target
-    const currentOS = detectPlatform();
-    if (heroDownloadBtn) {
-      if (currentOS === 'windows' && latest.windows?.available) {
+    // Auto-highlight user's current operating system
+    const platform = detectPlatform();
+    if (platform === 'windows' && winCard) {
+      winCard.classList.add('highlight-platform');
+      if (heroDownloadBtn && latest.windows && latest.windows.url) {
         heroDownloadBtn.href = latest.windows.url;
-        heroDownloadBtn.innerHTML = `<span>Download for Windows (v${version})</span> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>`;
-      } else if (currentOS === 'mac' && latest.mac_arm64?.available) {
+        heroDownloadBtn.innerHTML = '<span>Download for Windows</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>';
+      }
+    } else if (platform === 'mac' && macCard) {
+      macCard.classList.add('highlight-platform');
+      if (heroDownloadBtn && latest.mac_arm64 && latest.mac_arm64.url) {
         heroDownloadBtn.href = latest.mac_arm64.url;
-        heroDownloadBtn.innerHTML = `<span>Download for macOS (v${version})</span> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>`;
-      } else {
-        heroDownloadBtn.href = '#downloads';
+        heroDownloadBtn.innerHTML = '<span>Download for macOS</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>';
       }
     }
-
-    // Highlight card based on OS
-    if (currentOS === 'windows' && winCard) {
-      winCard.classList.add('highlight');
-    } else if (currentOS === 'mac' && macCard) {
-      macCard.classList.add('highlight');
-    }
-
-    // Render Release Notes
-    renderReleaseNotes(data.releases);
   }
 
-  function renderReleaseNotes(releases) {
-    const container = document.getElementById('release-notes-container');
-    if (!container || !releases || releases.length === 0) return;
-
-    container.innerHTML = '';
-    releases.forEach((rel, index) => {
-      const card = document.createElement('div');
-      card.className = 'release-card';
-
-      const tag = rel.tag || `v${rel.version}`;
-      const pubDate = formatDate(rel.published_at);
-      const isLatest = rel.is_latest_stable;
-
-      card.innerHTML = `
-        <div class="release-header">
-          <div class="release-tag-group">
-            <span class="release-version">${escapeHtml(rel.name || `RupeeCRM ${tag}`)}</span>
-            ${isLatest ? '<span class="card-badge">Latest Stable</span>' : ''}
-          </div>
-          <div style="display:flex; align-items:center; gap:16px;">
-            <span class="release-date">${pubDate}</span>
-            <a href="${escapeHtml(rel.html_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">GitHub Release ↗</a>
-          </div>
-        </div>
-        <div class="release-body">
-          ${renderSafeMarkdown(rel.body)}
-        </div>
-      `;
-      container.appendChild(card);
-    });
+  // Load Release Metadata from data/releases.json
+  function loadReleaseMetadata() {
+    fetch('data/releases.json')
+      .then(res => {
+        if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+        return res.json();
+      })
+      .then(data => {
+        applyReleaseData(data);
+      })
+      .catch(err => {
+        console.warn('Could not load releases.json; using built-in defaults:', err);
+      });
   }
 
-  // Clipboard copy handler
+  // Copy Buttons for SHA-256 Checksums
   function initCopyButtons() {
     document.querySelectorAll('.copy-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
         const targetId = btn.getAttribute('data-target');
-        const targetElem = document.getElementById(targetId);
-        if (!targetElem) return;
-        const text = targetElem.textContent.trim();
-        navigator.clipboard.writeText(text).then(() => {
-          showToast('SHA-256 Checksum copied to clipboard!');
-        }).catch(() => {
-          showToast('Could not copy to clipboard.');
+        const targetEl = document.getElementById(targetId);
+        if (!targetEl) return;
+
+        const textToCopy = targetEl.textContent.trim();
+        navigator.clipboard.writeText(textToCopy).then(() => {
+          showToast('SHA-256 checksum copied to clipboard!');
+          const origText = btn.textContent;
+          btn.textContent = 'Copied!';
+          setTimeout(() => {
+            btn.textContent = origText;
+          }, 2000);
+        }).catch(err => {
+          console.error('Failed to copy checksum: ', err);
         });
       });
     });
   }
 
-  // Interactive Tabs (Installation Guide)
-  function initTabs() {
-    const tabBtns = document.querySelectorAll('.tab-btn');
-    tabBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const targetTab = btn.getAttribute('data-tab');
-        tabBtns.forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        const targetPane = document.getElementById(`tab-${targetTab}`);
-        if (targetPane) targetPane.classList.add('active');
-      });
-    });
-
-    // Auto-select tab matching current OS
-    const os = detectPlatform();
-    if (os === 'mac') {
-      const macTabBtn = document.querySelector('.tab-btn[data-tab="mac"]');
-      if (macTabBtn) macTabBtn.click();
-    }
-  }
-
-  // Screenshot Gallery Navigation, Category Filtering & Lightbox
-  function initGallery() {
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('.gallery-card');
+  // Interactive Product Showcase Tabs
+  function initShowcaseTabs() {
+    const tabBtns = document.querySelectorAll('.showcase-tab-btn');
+    const panels = document.querySelectorAll('.showcase-panel');
     const modal = document.getElementById('lightbox-modal');
     const modalImg = document.getElementById('lightbox-img');
-    const modalClose = document.getElementById('lightbox-close');
 
-    // Filter by Category
-    filterBtns.forEach(btn => {
+    if (!tabBtns.length || !panels.length) return;
+
+    tabBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        const cat = btn.getAttribute('data-filter');
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
+        const targetId = btn.getAttribute('data-target');
 
-        cards.forEach(card => {
-          if (cat === 'all' || card.getAttribute('data-category') === cat) {
-            card.style.display = 'flex';
-          } else {
-            card.style.display = 'none';
-          }
+        tabBtns.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
         });
+        panels.forEach(p => p.classList.remove('active'));
+
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+
+        const targetPanel = document.getElementById(targetId);
+        if (targetPanel) {
+          targetPanel.classList.add('active');
+        }
       });
     });
 
-    // Lightbox triggers
-    document.querySelectorAll('.gallery-card, .preview-img').forEach(elem => {
-      elem.addEventListener('click', () => {
+    // Enlarge button & screenshot click opens fullscreen lightbox
+    document.querySelectorAll('.window-zoom-btn, .showcase-img, .preview-img').forEach(elem => {
+      elem.addEventListener('click', (e) => {
+        e.stopPropagation();
         if (!modal || !modalImg) return;
-        const img = elem.tagName === 'IMG' ? elem : elem.querySelector('img');
-        if (img) {
-          modalImg.src = img.src;
+
+        let src = elem.getAttribute('data-img');
+        if (!src) {
+          src = elem.tagName === 'IMG' ? elem.src : elem.closest('.showcase-window, .preview-frame').querySelector('img').src;
+        }
+
+        if (src) {
+          modalImg.src = src;
           modal.classList.add('active');
         }
       });
     });
 
-    if (modalClose) {
-      modalClose.addEventListener('click', () => {
-        modal.classList.remove('active');
+    // Close lightbox
+    if (modal) {
+      const closeBtn = document.getElementById('lightbox-close');
+      if (closeBtn) {
+        closeBtn.addEventListener('click', () => modal.classList.remove('active'));
+      }
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal || e.target === modalImg) {
+          modal.classList.remove('active');
+        }
       });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+          modal.classList.remove('active');
+        }
+      });
+    }
+  }
+
+  // Pricing Mode Switcher (Upfront / 3-Month EMI / 6-Month EMI)
+  function initPricingEMI() {
+    const toggleBtns = document.querySelectorAll('.payment-toggle-btn');
+    if (!toggleBtns.length) return;
+
+    toggleBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-mode'); // 'upfront', 'emi3', 'emi6'
+        toggleBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        ['bronze', 'silver', 'gold'].forEach(tier => {
+          const card = document.getElementById('pricing-' + tier);
+          if (!card) return;
+          const tierData = pricingData[tier][mode];
+          const amountEl = card.querySelector('.price-amount');
+          const periodEl = card.querySelector('.price-period');
+          const emiBox = card.querySelector('.emi-detail-box');
+
+          if (amountEl) amountEl.textContent = tierData.amount;
+          if (periodEl) periodEl.textContent = tierData.period;
+          if (emiBox) {
+            emiBox.textContent = tierData.note;
+            emiBox.style.display = (mode === 'upfront') ? 'none' : 'block';
+          }
+        });
+      });
+    });
+  }
+
+  // Purchase & Licence Enquiry Modal
+  function initEnquiryModal() {
+    const modal = document.getElementById('enquiry-modal');
+    const closeBtn = document.getElementById('enquiry-close-btn');
+    const planNameEl = document.getElementById('enquiry-plan-name');
+    const planDurationEl = document.getElementById('enquiry-plan-duration');
+    const planPriceEl = document.getElementById('enquiry-plan-price');
+    const githubBtn = document.getElementById('enquiry-github-btn');
+    const emailBtn = document.getElementById('enquiry-email-btn');
+
+    document.querySelectorAll('.enquire-plan-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const plan = btn.getAttribute('data-plan') || 'Gold';
+        const duration = btn.getAttribute('data-duration') || 'Lifetime Licence';
+        const price = btn.getAttribute('data-price') || '₹14,999';
+
+        if (planNameEl) planNameEl.textContent = `${plan} Plan`;
+        if (planDurationEl) planDurationEl.textContent = duration;
+        if (planPriceEl) planPriceEl.textContent = price;
+
+        const issueTitle = encodeURIComponent(`RupeeCRM Licence Purchase Enquiry — ${plan} (${duration})`);
+        const issueBody = encodeURIComponent(
+          `### RupeeCRM Licence Purchase Enquiry\n\n` +
+          `- **Selected Plan:** ${plan} (${duration})\n` +
+          `- **Price:** ${price} (inclusive of GST)\n` +
+          `- **Machine ID (MID):** [Paste your 16-character MID here, e.g. XXXX-XXXX-XXXX-XXXX]\n` +
+          `- **Business / Firm Name:** [Your Business Name]\n` +
+          `- **Contact Phone / WhatsApp:** [Your Phone Number]\n` +
+          `- **Preferred Payment Mode:** [Upfront / 3-Month No-Cost EMI / 6-Month No-Cost EMI]\n\n` +
+          `*Note: Machine ID can be copied in RupeeCRM Desktop under Settings -> License or directly from the startup activation prompt.*`
+        );
+
+        if (githubBtn) {
+          githubBtn.href = `https://github.com/RanjeetYelave/Simple-Billing/issues/new?title=${issueTitle}&body=${issueBody}`;
+        }
+
+        const mailSubject = encodeURIComponent(`RupeeCRM Licence Purchase Enquiry: ${plan} Plan`);
+        const mailBody = encodeURIComponent(
+          `Hello,\n\nI would like to purchase RupeeCRM ${plan} Plan (${duration}) at ${price}.\n\n` +
+          `Business Name:\nPhone / WhatsApp:\nMachine ID (MID): [XXXX-XXXX-XXXX-XXXX]\nPayment Mode: [Upfront / No-Cost EMI]\n\nThank you!`
+        );
+        if (emailBtn) {
+          emailBtn.href = `mailto:ranjeetyelave@gmail.com?subject=${mailSubject}&body=${mailBody}`;
+        }
+
+        if (modal) modal.classList.add('active');
+      });
+    });
+
+    if (closeBtn && modal) {
+      closeBtn.addEventListener('click', () => modal.classList.remove('active'));
     }
 
     if (modal) {
@@ -302,43 +328,32 @@
     });
   }
 
-  // Mobile Nav Toggle
+  // Mobile Navigation Hamburger Toggle
   function initMobileNav() {
     const toggle = document.querySelector('.nav-toggle');
     const links = document.querySelector('.nav-links');
     if (!toggle || !links) return;
 
     toggle.addEventListener('click', () => {
-      links.classList.toggle('mobile-open');
+      links.classList.toggle('active');
+      toggle.classList.toggle('active');
     });
 
-    document.querySelectorAll('.nav-link').forEach(l => {
-      l.addEventListener('click', () => {
-        links.classList.remove('mobile-open');
+    // Close menu when navigation link clicked
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        links.classList.remove('active');
+        toggle.classList.remove('active');
       });
     });
   }
 
-  // Load Releases JSON
-  function loadReleaseMetadata() {
-    fetch('data/releases.json')
-      .then(res => {
-        if (!res.ok) throw new Error('data/releases.json not found');
-        return res.json();
-      })
-      .then(data => {
-        applyReleaseData(data);
-      })
-      .catch(err => {
-        console.warn('Using fallback release metadata:', err);
-      });
-  }
-
-  // Initialize
+  // Initialize all interactive modules
   document.addEventListener('DOMContentLoaded', () => {
     initCopyButtons();
-    initTabs();
-    initGallery();
+    initShowcaseTabs();
+    initPricingEMI();
+    initEnquiryModal();
     initMobileNav();
     loadReleaseMetadata();
   });
