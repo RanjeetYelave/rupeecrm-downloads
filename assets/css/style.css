@@ -1465,6 +1465,28 @@ a:hover {
   border: 1px solid var(--brand-border);
 }
 
+.about-contact-box {
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.about-contact-note {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+
+.whatsapp-plan-btn,
+.whatsapp-general-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
 @media (max-width: 1024px) {
   .workflows-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -1491,6 +1513,10 @@ a:hover {
   }
   .about-badges {
     justify-content: center;
+  }
+  .about-contact-box {
+    justify-content: center;
+    text-align: center;
   }
 }
 

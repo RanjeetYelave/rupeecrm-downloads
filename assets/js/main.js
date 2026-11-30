@@ -10,6 +10,19 @@
   // State
   let releasesData = null;
 
+  // Central WhatsApp Configuration
+  // Changing the contact number here updates every WhatsApp action across the entire website
+  const WHATSAPP_CONFIG = {
+    number: "918830546789", // Official customer contact number (temporary)
+    generalMessage: "Hi, I would like to know more about RupeeCRM. Please share the details.",
+    getPlanMessage: (planName, duration, price) => {
+      return `Hi, I'm interested in RupeeCRM ${planName} ${duration} priced at ${price}. Please share the purchase and activation details.`;
+    },
+    getWhatsAppUrl: (message) => {
+      return `https://wa.me/${WHATSAPP_CONFIG.number}?text=${encodeURIComponent(message)}`;
+    }
+  };
+
   // Pricing Matrix with Exact Pre-Calculated No-Cost EMI
   const pricingData = {
     bronze: {
@@ -249,6 +262,7 @@
           const amountEl = card.querySelector('.price-amount');
           const periodEl = card.querySelector('.price-period');
           const emiBox = card.querySelector('.emi-detail-box');
+          const ctaBtn = card.querySelector('.whatsapp-plan-btn');
 
           if (amountEl) amountEl.textContent = tierData.amount;
           if (periodEl) periodEl.textContent = tierData.period;
@@ -256,75 +270,37 @@
             emiBox.textContent = tierData.note;
             emiBox.style.display = (mode === 'upfront') ? 'none' : 'block';
           }
+
+          // Dynamically update WhatsApp message to match active payment mode (Upfront / EMI)
+          if (ctaBtn) {
+            const plan = ctaBtn.getAttribute('data-plan') || (tier.charAt(0).toUpperCase() + tier.slice(1));
+            const duration = ctaBtn.getAttribute('data-duration') || 'Licence';
+            let priceLabel = `₹${tierData.amount}`;
+            if (mode !== 'upfront') {
+              priceLabel = `${mode === 'emi3' ? '3-Month No-Cost EMI at ' : '6-Month No-Cost EMI at '}₹${tierData.amount}/month`;
+            }
+            const msg = WHATSAPP_CONFIG.getPlanMessage(plan, duration, priceLabel);
+            ctaBtn.href = WHATSAPP_CONFIG.getWhatsAppUrl(msg);
+          }
         });
       });
     });
   }
 
-  // Purchase & Licence Enquiry Modal
-  function initEnquiryModal() {
-    const modal = document.getElementById('enquiry-modal');
-    const closeBtn = document.getElementById('enquiry-close-btn');
-    const planNameEl = document.getElementById('enquiry-plan-name');
-    const planDurationEl = document.getElementById('enquiry-plan-duration');
-    const planPriceEl = document.getElementById('enquiry-plan-price');
-    const githubBtn = document.getElementById('enquiry-github-btn');
-    const emailBtn = document.getElementById('enquiry-email-btn');
-
-    document.querySelectorAll('.enquire-plan-btn').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        const plan = btn.getAttribute('data-plan') || 'Gold';
-        const duration = btn.getAttribute('data-duration') || 'Lifetime Licence';
-        const price = btn.getAttribute('data-price') || '₹14,999';
-
-        if (planNameEl) planNameEl.textContent = `${plan} Plan`;
-        if (planDurationEl) planDurationEl.textContent = duration;
-        if (planPriceEl) planPriceEl.textContent = price;
-
-        const issueTitle = encodeURIComponent(`RupeeCRM Licence Purchase Enquiry — ${plan} (${duration})`);
-        const issueBody = encodeURIComponent(
-          `### RupeeCRM Licence Purchase Enquiry\n\n` +
-          `- **Selected Plan:** ${plan} (${duration})\n` +
-          `- **Price:** ${price} (inclusive of GST)\n` +
-          `- **Machine ID (MID):** [Paste your 16-character MID here, e.g. XXXX-XXXX-XXXX-XXXX]\n` +
-          `- **Business / Firm Name:** [Your Business Name]\n` +
-          `- **Contact Phone / WhatsApp:** [Your Phone Number]\n` +
-          `- **Preferred Payment Mode:** [Upfront / 3-Month No-Cost EMI / 6-Month No-Cost EMI]\n\n` +
-          `*Note: Machine ID can be copied in RupeeCRM Desktop under Settings -> License or directly from the startup activation prompt.*`
-        );
-
-        if (githubBtn) {
-          githubBtn.href = `https://github.com/RanjeetYelave/Simple-Billing/issues/new?title=${issueTitle}&body=${issueBody}`;
-        }
-
-        const mailSubject = encodeURIComponent(`RupeeCRM Licence Purchase Enquiry: ${plan} Plan`);
-        const mailBody = encodeURIComponent(
-          `Hello,\n\nI would like to purchase RupeeCRM ${plan} Plan (${duration}) at ${price}.\n\n` +
-          `Business Name:\nPhone / WhatsApp:\nMachine ID (MID): [XXXX-XXXX-XXXX-XXXX]\nPayment Mode: [Upfront / No-Cost EMI]\n\nThank you!`
-        );
-        if (emailBtn) {
-          emailBtn.href = `mailto:ranjeetyelave@gmail.com?subject=${mailSubject}&body=${mailBody}`;
-        }
-
-        if (modal) modal.classList.add('active');
-      });
+  // Centralized WhatsApp Enquiry Integration
+  function initWhatsAppIntegration() {
+    // 1. Pricing Plan Enquiry Buttons
+    document.querySelectorAll('.whatsapp-plan-btn').forEach(btn => {
+      const plan = btn.getAttribute('data-plan') || 'Gold';
+      const duration = btn.getAttribute('data-duration') || 'Lifetime Licence';
+      const basePrice = btn.getAttribute('data-base-price') || '₹14,999';
+      const msg = WHATSAPP_CONFIG.getPlanMessage(plan, duration, basePrice);
+      btn.href = WHATSAPP_CONFIG.getWhatsAppUrl(msg);
     });
 
-    if (closeBtn && modal) {
-      closeBtn.addEventListener('click', () => modal.classList.remove('active'));
-    }
-
-    if (modal) {
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) modal.classList.remove('active');
-      });
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modal && modal.classList.contains('active')) {
-        modal.classList.remove('active');
-      }
+    // 2. General Contact Links (About Section & Footer)
+    document.querySelectorAll('.whatsapp-general-btn').forEach(btn => {
+      btn.href = WHATSAPP_CONFIG.getWhatsAppUrl(WHATSAPP_CONFIG.generalMessage);
     });
   }
 
@@ -353,7 +329,7 @@
     initCopyButtons();
     initShowcaseTabs();
     initPricingEMI();
-    initEnquiryModal();
+    initWhatsAppIntegration();
     initMobileNav();
     loadReleaseMetadata();
   });
