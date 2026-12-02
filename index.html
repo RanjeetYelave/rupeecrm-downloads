@@ -45,6 +45,7 @@
           <li><a href="#why-rupeecrm" class="nav-link">Why RupeeCRM</a></li>
           <li><a href="#pricing" class="nav-link">Pricing</a></li>
           <li><a href="#download" class="nav-link">Downloads</a></li>
+          <li><a href="#support-centre" class="nav-link">Contact Support</a></li>
           <li><a href="#about" class="nav-link">About</a></li>
         </ul>
 
@@ -134,9 +135,78 @@
             <span class="preview-title">RupeeCRM Desktop Workspace — Executive Business Dashboard</span>
             <div class="preview-badge-status">Offline Ready</div>
           </div>
-          <div class="preview-body">
-            <img src="assets/images/screenshots/dashboard.png" alt="RupeeCRM Desktop Executive Dashboard"
-              class="preview-img">
+          <div class="preview-body" style="padding: 0;">
+            <div class="rupee-ui-shell" aria-label="RupeeCRM Desktop Workspace Overview">
+              <aside class="rupee-ui-sidebar">
+                <div class="rupee-ui-firm-pill">
+                  <span>Active Firm: Main Trade</span>
+                  <span>&#9662;</span>
+                </div>
+                <div class="rupee-ui-nav-item active">Dashboard</div>
+                <div class="rupee-ui-nav-item">Invoices &amp; Quotes</div>
+                <div class="rupee-ui-nav-item">Firm &amp; Inventory</div>
+                <div class="rupee-ui-nav-item">Planner</div>
+                <div class="rupee-ui-nav-item">Inbox</div>
+                <div class="rupee-ui-nav-item">HR &amp; Payroll</div>
+                <div class="rupee-ui-nav-item">Statistics</div>
+                <div class="rupee-ui-nav-item">Settings</div>
+              </aside>
+              <div class="rupee-ui-main">
+                <div class="rupee-ui-topbar">
+                  <div class="rupee-ui-heading">Executive Business Workspace</div>
+                  <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <span class="rupee-ui-chip">Local SQLite DB</span>
+                    <span class="rupee-ui-chip neutral">Multi-Firm Ready</span>
+                  </div>
+                </div>
+                <div class="rupee-ui-kpi-grid">
+                  <div class="rupee-ui-kpi">
+                    <div class="rupee-ui-kpi-label">Billing &amp; GST</div>
+                    <div class="rupee-ui-kpi-val">CGST / SGST / IGST</div>
+                  </div>
+                  <div class="rupee-ui-kpi">
+                    <div class="rupee-ui-kpi-label">Inventory</div>
+                    <div class="rupee-ui-kpi-val">Stock &amp; PO Receipts</div>
+                  </div>
+                  <div class="rupee-ui-kpi">
+                    <div class="rupee-ui-kpi-label">Receivables</div>
+                    <div class="rupee-ui-kpi-val">Ledgers &amp; Promises</div>
+                  </div>
+                  <div class="rupee-ui-kpi">
+                    <div class="rupee-ui-kpi-label">Exports</div>
+                    <div class="rupee-ui-kpi-val">PDF, 80mm POS, ZIP</div>
+                  </div>
+                </div>
+                <div class="rupee-ui-card">
+                  <table class="rupee-ui-table">
+                    <thead>
+                      <tr>
+                        <th>Core Module</th>
+                        <th>Implemented Capability</th>
+                        <th>Storage &amp; Output</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Invoices &amp; Returns</strong></td>
+                        <td>Tax invoices, quotations, partial payments, credit notes</td>
+                        <td>A4/A5/A3 PDF, 80mm Thermal</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Products &amp; POs</strong></td>
+                        <td>SKU/Barcode stock, movement ledger, PO receiving</td>
+                        <td>Holt-Winters &amp; Croston forecast</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Firms &amp; Backup</strong></td>
+                        <td>Unlimited isolated firms, local backup &amp; restore</td>
+                        <td>100% stored on your PC</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -148,9 +218,9 @@
     <div class="container">
       <div class="section-header">
         <span class="section-tag">Interactive Product Tour</span>
-        <h2 class="section-title">See RupeeCRM in Action</h2>
-        <p class="section-desc">Genuine application screens captured directly from the native desktop workspace. Switch
-          workflows to inspect the actual interface.</p>
+        <h2 class="section-title">See RupeeCRM Workflows</h2>
+        <p class="section-desc">Explore how RupeeCRM structures invoicing, inventory, purchase orders, ledgers, and
+          offline-first multi-firm data inside the desktop workspace.</p>
       </div>
 
       <!-- Showcase Tabs -->
@@ -213,37 +283,84 @@
                 <span class="control yellow"></span>
                 <span class="control green"></span>
               </div>
-              <span class="window-title">RupeeCRM Workspace — GST Invoicing, Quick Add &amp; Tax Calculation</span>
-              <button class="window-zoom-btn" title="Inspect Fullscreen"
-                data-img="assets/images/screenshots/invoice-editor.png">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
-                </svg>
-                <span>Inspect HD</span>
-              </button>
+              <span class="window-title">Billing &amp; GST Invoicing — Line Items, Tax Split &amp; Payment Balance</span>
+              <span class="rupee-ui-chip">Tax &amp; Balance Parity</span>
             </div>
-            <div class="window-body">
-              <img src="assets/images/screenshots/invoice-editor.png" alt="RupeeCRM GST Invoicing Workspace"
-                class="showcase-img" loading="lazy">
+            <div class="window-body" style="padding: 0;">
+              <div class="rupee-ui-split">
+                <div class="rupee-ui-card">
+                  <div class="rupee-ui-topbar" style="margin-bottom: 10px;">
+                    <span class="rupee-ui-heading">Tax Invoice &bull; Line Items</span>
+                    <span class="rupee-ui-chip">Intra-State: CGST + SGST</span>
+                  </div>
+                  <table class="rupee-ui-table">
+                    <thead>
+                      <tr>
+                        <th>Item (HSN)</th>
+                        <th>Qty</th>
+                        <th>Rate</th>
+                        <th>GST</th>
+                        <th>Total</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Industrial Valve (8481)</td>
+                        <td>4</td>
+                        <td>₹1,200.00</td>
+                        <td>18%</td>
+                        <td>₹5,664.00</td>
+                      </tr>
+                      <tr>
+                        <td>Copper Fitting Set (7412)</td>
+                        <td>10</td>
+                        <td>₹250.00</td>
+                        <td>12%</td>
+                        <td>₹2,800.00</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="rupee-ui-card" style="display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+                  <div>
+                    <div class="rupee-ui-heading" style="margin-bottom: 8px;">Tax &amp; Payment Summary</div>
+                    <table class="rupee-ui-table">
+                      <tbody>
+                        <tr><td>Taxable Subtotal</td><td style="text-align:right;">₹7,300.00</td></tr>
+                        <tr><td>CGST + SGST</td><td style="text-align:right;">₹1,164.00</td></tr>
+                        <tr><td>Round-Off</td><td style="text-align:right;">₹0.00</td></tr>
+                        <tr><td><strong>Grand Total</strong></td><td style="text-align:right;"><strong>₹8,464.00</strong></td></tr>
+                        <tr><td>Paid (UPI / Cash)</td><td style="text-align:right; color:#047857;">₹5,000.00</td></tr>
+                        <tr><td><strong>Balance Due</strong></td><td style="text-align:right; color:#B45309;"><strong>₹3,464.00</strong></td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <span class="rupee-ui-chip neutral">A4 / A5 / A3 PDF</span>
+                    <span class="rupee-ui-chip neutral">80mm Thermal POS</span>
+                    <span class="rupee-ui-chip">WhatsApp Share</span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
           <div class="showcase-details">
             <div class="showcase-callout">
               <span class="callout-pill">Instant GST</span>
-              <p>Automated CGST, SGST, IGST calculation by customer state with HSN rate auto-fill.</p>
+              <p>Automated CGST, SGST, or IGST calculation by customer state with HSN rate auto-fill and round-off reconciliation.</p>
             </div>
             <div class="showcase-callout">
-              <span class="callout-pill">Continuous Search</span>
-              <p>Quick Add Items modal with keyboard focus, persistent results, and instant product insertion.</p>
+              <span class="callout-pill">Partial Payments</span>
+              <p>Record cash, UPI, bank, or cheque receipts with accurate invoice allocation and remaining balance display.</p>
             </div>
             <div class="showcase-callout">
-              <span class="callout-pill">Omnichannel Print</span>
-              <p>Thermal POS slips (2" / 3"), clean A4 GST tax invoices, and WhatsApp document sharing.</p>
+              <span class="callout-pill">Print &amp; Share</span>
+              <p>Thermal 80mm POS receipts, A4/A5/A3 GST tax invoices, and manual WhatsApp document-sharing handoff.</p>
             </div>
           </div>
         </div>
 
-        <!-- Panel 2: Executive Dashboard -->
+        <!-- Panel 2: Reports & Business Summary -->
         <div class="showcase-panel" id="sc-dashboard">
           <div class="showcase-window">
             <div class="window-chrome">
@@ -252,38 +369,65 @@
                 <span class="control yellow"></span>
                 <span class="control green"></span>
               </div>
-              <span class="window-title">RupeeCRM Workspace — Executive Business Dashboard &amp; Daily
-                Collections</span>
-              <button class="window-zoom-btn" title="Inspect Fullscreen"
-                data-img="assets/images/screenshots/dashboard.png">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
-                </svg>
-                <span>Inspect HD</span>
-              </button>
+              <span class="window-title">Reports &amp; Business Management — Summaries &amp; Statements</span>
+              <span class="rupee-ui-chip">PDF &amp; CSV Exports</span>
             </div>
-            <div class="window-body">
-              <img src="assets/images/screenshots/dashboard.png" alt="RupeeCRM Business Dashboard" class="showcase-img"
-                loading="lazy">
+            <div class="window-body" style="padding: 18px 20px; background: #F7F8F6;">
+              <div class="rupee-ui-kpi-grid" style="margin-bottom: 12px;">
+                <div class="rupee-ui-kpi">
+                  <div class="rupee-ui-kpi-label">Sales &amp; Returns</div>
+                  <div class="rupee-ui-kpi-val">Net Billed Summary</div>
+                </div>
+                <div class="rupee-ui-kpi">
+                  <div class="rupee-ui-kpi-label">Collections</div>
+                  <div class="rupee-ui-kpi-val">Cash / UPI / Bank</div>
+                </div>
+                <div class="rupee-ui-kpi">
+                  <div class="rupee-ui-kpi-label">Profitability</div>
+                  <div class="rupee-ui-kpi-val">Gross Margin &amp; Costs</div>
+                </div>
+                <div class="rupee-ui-kpi">
+                  <div class="rupee-ui-kpi-label">Expenses</div>
+                  <div class="rupee-ui-kpi-val">Category Ledgers</div>
+                </div>
+              </div>
+              <div class="rupee-ui-flow">
+                <div class="rupee-ui-flow-step highlight">
+                  <strong>Customer Statements</strong>
+                  <span>Individual PDF ledger or bulk ZIP export for account reconciliation.</span>
+                </div>
+                <div class="rupee-ui-flow-step">
+                  <strong>Firm Financial PDF</strong>
+                  <span>Firm-level sales, expenses, receipts, and summary totals.</span>
+                </div>
+                <div class="rupee-ui-flow-step">
+                  <strong>Supplier Statements</strong>
+                  <span>Party-wise purchase bills, payments, and payable balances in PDF.</span>
+                </div>
+                <div class="rupee-ui-flow-step">
+                  <strong>Forecast Reports</strong>
+                  <span>Exportable PDF &amp; CSV replenishment advisories from stock history.</span>
+                </div>
+              </div>
             </div>
           </div>
           <div class="showcase-details">
             <div class="showcase-callout">
-              <span class="callout-pill">Live Revenue</span>
-              <p>Today's gross billing, cash/bank collections, and gross margin at a single glance.</p>
+              <span class="callout-pill">Business Summaries</span>
+              <p>Track gross billing, cash/UPI/bank collections, operating expenses, and net profitability across periods.</p>
+            </div>
+            <div class="showcase-callout">
+              <span class="callout-pill">Exportable Statements</span>
+              <p>Generate customer, supplier, firm financial, and forecast statements in PDF (plus CSV and bulk customer ZIP).</p>
             </div>
             <div class="showcase-callout">
               <span class="callout-pill">Fast Navigation</span>
-              <p>Direct shortcuts to Quick Invoicing, Product Catalogue, Stock Ledgers, and Customer Directory.</p>
-            </div>
-            <div class="showcase-callout">
-              <span class="callout-pill">Recent Documents</span>
-              <p>Instant chronological feed of recent invoices, paid/pending statuses, and reprint actions.</p>
+              <p>Jump directly between Dashboard, Invoices &amp; Quotes, Firm &amp; Inventory, Statistics, and Planner.</p>
             </div>
           </div>
         </div>
 
-        <!-- Panel 3: Inventory & Replenishment -->
+        <!-- Panel 3: Products & Inventory -->
         <div class="showcase-panel" id="sc-inventory">
           <div class="showcase-window">
             <div class="window-chrome">
@@ -292,33 +436,71 @@
                 <span class="control yellow"></span>
                 <span class="control green"></span>
               </div>
-              <span class="window-title">RupeeCRM Workspace — Master Inventory, Replenishment Queue &amp;
-                Forecasting</span>
-              <button class="window-zoom-btn" title="Inspect Fullscreen"
-                data-img="assets/images/screenshots/inventory-forecast.png">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
-                </svg>
-                <span>Inspect HD</span>
-              </button>
+              <span class="window-title">Products &amp; Inventory — Catalogue, Stock Movements &amp; Replenishment</span>
+              <span class="rupee-ui-chip">Real-Time Stock</span>
             </div>
-            <div class="window-body">
-              <img src="assets/images/screenshots/inventory-forecast.png" alt="RupeeCRM Inventory and Replenishment"
-                class="showcase-img" loading="lazy">
+            <div class="window-body" style="padding: 18px 20px; background: #F7F8F6;">
+              <div class="rupee-ui-card" style="margin-bottom: 12px;">
+                <table class="rupee-ui-table">
+                  <thead>
+                    <tr>
+                      <th>SKU / Barcode</th>
+                      <th>Product</th>
+                      <th>On Hand</th>
+                      <th>Threshold</th>
+                      <th>Movement Trail</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>SKU-1042</td>
+                      <td><strong>Industrial Brass Valve</strong></td>
+                      <td>18 pcs</td>
+                      <td>10 pcs</td>
+                      <td><span class="rupee-ui-chip">IN +25 (PO) &bull; OUT -7 (INV)</span></td>
+                    </tr>
+                    <tr>
+                      <td>SKU-1089</td>
+                      <td><strong>PVC Conduit 25mm</strong></td>
+                      <td style="color:#B45309; font-weight:700;">4 pcs</td>
+                      <td>15 pcs</td>
+                      <td><span class="rupee-ui-chip neutral">Below Threshold &bull; Reorder Suggested</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="rupee-ui-flow">
+                <div class="rupee-ui-flow-step">
+                  <strong>1. Catalogue</strong>
+                  <span>SKUs, barcodes, HSN codes, GST slabs, and unit pricing.</span>
+                </div>
+                <div class="rupee-ui-flow-step">
+                  <strong>2. Stock Ledger</strong>
+                  <span>Tracks IN, OUT, ADJUSTMENT, and RETURN movements.</span>
+                </div>
+                <div class="rupee-ui-flow-step">
+                  <strong>3. Pending POs</strong>
+                  <span>Accounts for incoming purchase order quantities.</span>
+                </div>
+                <div class="rupee-ui-flow-step highlight">
+                  <strong>4. Forecast Engine</strong>
+                  <span>Damped Holt-Winters &amp; Croston models project stockouts.</span>
+                </div>
+              </div>
             </div>
           </div>
           <div class="showcase-details">
             <div class="showcase-callout">
               <span class="callout-pill">Stock Intelligence</span>
-              <p>Real-time physical stock counts, reorder thresholds, and stock movement logs (IN/OUT/ADJUST).</p>
+              <p>Real-time physical stock counts, low-stock threshold alerts, and full movement logs (IN/OUT/ADJUSTMENT/RETURN).</p>
             </div>
             <div class="showcase-callout">
               <span class="callout-pill">Demand Forecasting</span>
-              <p>Croston &amp; TSB predictive algorithms recommend restock quantities before items stock out.</p>
+              <p>Damped Holt-Winters and Croston forecasting models project stockout dates and replenishment needs.</p>
             </div>
             <div class="showcase-callout">
               <span class="callout-pill">Bulk Updates</span>
-              <p>Spreadsheet-like bulk price and tax updating with instant safety rollbacks.</p>
+              <p>Update product prices and tax slabs in bulk with built-in rollback safety.</p>
             </div>
           </div>
         </div>
@@ -332,19 +514,36 @@
                 <span class="control yellow"></span>
                 <span class="control green"></span>
               </div>
-              <span class="window-title">RupeeCRM Workspace — Purchase Orders, Partial Receiving &amp;
-                Duplication</span>
-              <button class="window-zoom-btn" title="Inspect Fullscreen"
-                data-img="assets/images/screenshots/purchase-orders.png">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
-                </svg>
-                <span>Inspect HD</span>
-              </button>
+              <span class="window-title">Purchase Orders &amp; Goods Receipt Workflow</span>
+              <span class="rupee-ui-chip">Auto-Stocking on Receipt</span>
             </div>
-            <div class="window-body">
-              <img src="assets/images/screenshots/purchase-orders.png" alt="RupeeCRM Purchase Orders"
-                class="showcase-img" loading="lazy">
+            <div class="window-body" style="padding: 18px 20px; background: #F7F8F6;">
+              <svg viewBox="0 0 760 110" role="img" aria-label="Purchase Order Lifecycle: Draft to Issued to Partially Received to Received" style="display:block; width:100%; height:auto; margin-bottom: 12px;">
+                <rect x="8" y="18" width="155" height="72" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+                <text x="85" y="47" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">1. Draft PO</text>
+                <text x="85" y="67" text-anchor="middle" font-size="11" fill="#64748B">Supplier &amp; line items</text>
+                <path d="M168 54 L196 54" stroke="#059669" stroke-width="2" marker-end="url(#arrow-emerald)"/>
+                <rect x="200" y="18" width="155" height="72" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+                <text x="277" y="47" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">2. Issued</text>
+                <text x="277" y="67" text-anchor="middle" font-size="11" fill="#64748B">Locked commercial rates</text>
+                <path d="M360 54 L388 54" stroke="#059669" stroke-width="2" marker-end="url(#arrow-emerald)"/>
+                <rect x="392" y="18" width="165" height="72" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+                <text x="474" y="47" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">3. Partial Receipt</text>
+                <text x="474" y="67" text-anchor="middle" font-size="11" fill="#64748B">Incremental stock IN</text>
+                <path d="M562 54 L590 54" stroke="#059669" stroke-width="2" marker-end="url(#arrow-emerald)"/>
+                <rect x="594" y="18" width="158" height="72" rx="10" fill="#ECFDF5" stroke="#34D399" stroke-width="1.5"/>
+                <text x="673" y="47" text-anchor="middle" font-size="13" font-weight="700" fill="#065F46">4. Received</text>
+                <text x="673" y="67" text-anchor="middle" font-size="11" fill="#047857">Stock &amp; ledger updated</text>
+                <defs>
+                  <marker id="arrow-emerald" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+                  </marker>
+                </defs>
+              </svg>
+              <div class="rupee-ui-card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                <span style="font-size:12.5px; color:#334155;"><strong>1-Click PO Duplication:</strong> Clone past supplier orders with updated dates while keeping immutable audit history on issued orders.</span>
+                <span class="rupee-ui-chip">Supplier Ledger Synced</span>
+              </div>
             </div>
           </div>
           <div class="showcase-details">
@@ -354,16 +553,16 @@
             </div>
             <div class="showcase-callout">
               <span class="callout-pill">1-Click Duplication</span>
-              <p>Clone previous orders seamlessly with updated dates and preserved commercial pricing.</p>
+              <p>Clone previous orders with updated dates and preserved commercial pricing.</p>
             </div>
             <div class="showcase-callout">
               <span class="callout-pill">Auto Stocking</span>
-              <p>Goods receipt automatically increments warehouse inventory and updates supplier ledgers.</p>
+              <p>Goods receipt automatically increments inventory stock and updates supplier ledgers.</p>
             </div>
           </div>
         </div>
 
-        <!-- Panel 5: Debtors & Ledgers -->
+        <!-- Panel 5: Customers, Multi-Firm & Offline-First -->
         <div class="showcase-panel" id="sc-debtors">
           <div class="showcase-window">
             <div class="window-chrome">
@@ -372,32 +571,70 @@
                 <span class="control yellow"></span>
                 <span class="control green"></span>
               </div>
-              <span class="window-title">RupeeCRM Workspace — Customer Ledgers, Payment Promises &amp; Aging</span>
-              <button class="window-zoom-btn" title="Inspect Fullscreen"
-                data-img="assets/images/screenshots/customer-ledger.png">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
-                </svg>
-                <span>Inspect HD</span>
-              </button>
+              <span class="window-title">Customers, Multi-Firm Isolation &amp; Offline-First Local Data</span>
+              <span class="rupee-ui-chip">100% Local Ownership</span>
             </div>
-            <div class="window-body">
-              <img src="assets/images/screenshots/customer-ledger.png" alt="RupeeCRM Customer Ledgers and Debtors"
-                class="showcase-img" loading="lazy">
+            <div class="window-body" style="padding: 18px 20px; background: #F7F8F6;">
+              <div class="rupee-ui-split" style="padding: 0; background: transparent;">
+                <div class="rupee-ui-card">
+                  <div class="rupee-ui-heading" style="margin-bottom: 8px;">Customer Ledger &amp; Payment Promises</div>
+                  <table class="rupee-ui-table">
+                    <thead>
+                      <tr>
+                        <th>Entry</th>
+                        <th>Debit</th>
+                        <th>Credit</th>
+                        <th>Balance</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>INV-1024 (Tax Invoice)</td>
+                        <td>₹12,500</td>
+                        <td>—</td>
+                        <td>₹12,500 Dr</td>
+                      </tr>
+                      <tr>
+                        <td>RCP-412 (UPI Receipt)</td>
+                        <td>—</td>
+                        <td>₹7,500</td>
+                        <td>₹5,000 Dr</td>
+                      </tr>
+                      <tr>
+                        <td>Promise: Follow-up scheduled</td>
+                        <td colspan="3"><span class="rupee-ui-chip">Export Statement PDF / Share</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="rupee-ui-card" style="display:flex; flex-direction:column; gap:10px;">
+                  <div class="rupee-ui-heading">Offline-First Multi-Firm Architecture</div>
+                  <div style="font-size:12px; color:#334155; line-height:1.5;">
+                    <strong>Unlimited Firms:</strong> Switch firms in 1 click; each firm keeps its own GSTIN, bank details, and invoice numbering.
+                  </div>
+                  <div style="font-size:12px; color:#334155; line-height:1.5;">
+                    <strong>Local PC Database:</strong> Core billing, stock, and ledgers run locally without internet. Full backup &amp; restore stays under your control.
+                  </div>
+                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <span class="rupee-ui-chip">Local Backup ZIP/DB</span>
+                    <span class="rupee-ui-chip neutral">Optional Telegram (Online)</span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
           <div class="showcase-details">
             <div class="showcase-callout">
               <span class="callout-pill">Customer 360</span>
-              <p>Complete debit/credit transaction history with running balances and opening balance support.</p>
+              <p>Complete debit/credit transaction history with running balances, opening balances, and payment promises.</p>
             </div>
             <div class="showcase-callout">
-              <span class="callout-pill">Payment Promises</span>
-              <p>Track promised payment dates, set automated reminder triggers, and record partial settlements.</p>
+              <span class="callout-pill">Unlimited Firms</span>
+              <p>Operate multiple businesses with isolated GSTIN, bank details, and invoice sequences at zero extra cost.</p>
             </div>
             <div class="showcase-callout">
-              <span class="callout-pill">1-Click Statements</span>
-              <p>Instant PDF statement export ready to share via WhatsApp or print for account reconciliation.</p>
+              <span class="callout-pill">Local Backups</span>
+              <p>Export and restore single-firm or multi-firm datasets locally anytime without cloud lock-in.</p>
             </div>
           </div>
         </div>
@@ -490,7 +727,7 @@
               </svg><span>Immutable PO protection with 1-click duplication workflow</span></li>
             <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <polyline points="20 6 9 17 4 12" />
-              </svg><span>Smart replenishment queue with Croston &amp; TSB demand forecasting</span></li>
+              </svg><span>Smart replenishment queue with damped Holt-Winters &amp; Croston forecasting</span></li>
           </ul>
         </div>
 
@@ -521,7 +758,7 @@
               </svg><span>Gross profit, operating margins &amp; net profitability summaries</span></li>
             <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <polyline points="20 6 9 17 4 12" />
-              </svg><span>Sales, purchase, and tax summary reports (GSTR compliant)</span></li>
+              </svg><span>Sales, purchase, and GST tax summary reports</span></li>
             <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <polyline points="20 6 9 17 4 12" />
               </svg><span>Customer and supplier statements with running debit/credit balance</span></li>
@@ -585,22 +822,22 @@
           <ul class="cap-features">
             <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <polyline points="20 6 9 17 4 12" />
-              </svg><span>Telegram Assistant for live sales &amp; stock queries via bot chat*</span></li>
+              </svg><span>Telegram Assistant for live sales &amp; stock queries (requires internet)*</span></li>
             <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <polyline points="20 6 9 17 4 12" />
-              </svg><span>WhatsApp document-sharing handoff for instant customer delivery</span></li>
+              </svg><span>WhatsApp document-sharing handoff (opens WhatsApp for manual PDF sharing)</span></li>
             <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <polyline points="20 6 9 17 4 12" />
               </svg><span>OmniSearch (⌘K / Ctrl+K): instant lookup across all records</span></li>
             <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <polyline points="20 6 9 17 4 12" />
-              </svg><span>Single-click full database backup and restoration engine</span></li>
+              </svg><span>Single-click full database backup and restoration engine (local export)</span></li>
             <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <polyline points="20 6 9 17 4 12" />
-              </svg><span>Automated demand forecasting &amp; replenishment synchronization</span></li>
+              </svg><span>Demand forecasting &amp; replenishment advisory</span></li>
             <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <polyline points="20 6 9 17 4 12" />
-              </svg><span>Built-in business calculators &amp; unit conversion helpers</span></li>
+              </svg><span>Built-in GST, profit margin &amp; EMI calculators</span></li>
           </ul>
         </div>
       </div>
@@ -757,18 +994,18 @@
               </svg><span>Continuous software updates &amp; new releases</span></li>
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <polyline points="20 6 9 17 4 12" />
-              </svg><span>First-year technical assistance included</span></li>
+              </svg><span>Initial support included<a href="#support-guidelines" class="support-asterisk-link" aria-label="Read Support Guidelines">*</a></span></li>
           </ul>
 
           <div class="pricing-cta">
-            <a href="https://wa.me/918806390220?text=Hi%2C%20I%27m%20interested%20in%20RupeeCRM%20Bronze%201%20Year%20Licence%20priced%20at%20%E2%82%B94%2C999.%20Please%20share%20the%20purchase%20and%20activation%20details."
+            <a href="https://wa.me/918806390220?text=Hi%2C%20I%27m%20interested%20in%20RupeeCRM%20Bronze%20(1%20Year%20Licence)%20at%20%E2%82%B94%2C999.%20Please%20share%20the%20purchase%20and%20activation%20details."
               target="_blank" rel="noopener noreferrer" class="btn btn-outline whatsapp-plan-btn" data-plan="Bronze"
               data-duration="1 Year Licence" data-base-price="₹4,999">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                 <path
                   d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.698.077-1.748-.357-.905-.373-1.602-1.096-2.023-1.688-.046-.065-.382-.505-.382-.962 0-.457.24-.683.327-.777.086-.094.188-.118.25-.118.063 0 .125.002.179.006.057.004.133-.021.208.16.075.18.256.626.278.672.022.046.037.1.007.16-.03.06-.045.1-.09.15-.045.05-.095.113-.136.152-.045.043-.092.09-.04.179.052.09.232.383.498.62.342.305.63.4.72.445.09.045.143.037.195-.022.053-.06.226-.263.286-.353.06-.09.12-.075.203-.045.083.03.526.248.617.293.09.045.15.068.173.105.022.038.022.218-.122.623z" />
               </svg>
-              <span>Enquire on WhatsApp</span>
+              <span>Buy / Enquire via WhatsApp</span>
             </a>
           </div>
         </div>
@@ -816,18 +1053,18 @@
               </svg><span>Continuous software updates &amp; new releases</span></li>
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <polyline points="20 6 9 17 4 12" />
-              </svg><span>First-year technical assistance included</span></li>
+              </svg><span>Initial support included<a href="#support-guidelines" class="support-asterisk-link" aria-label="Read Support Guidelines">*</a></span></li>
           </ul>
 
           <div class="pricing-cta">
-            <a href="https://wa.me/918806390220?text=Hi%2C%20I%27m%20interested%20in%20RupeeCRM%20Silver%203%20Year%20Licence%20priced%20at%20%E2%82%B99%2C999.%20Please%20share%20the%20purchase%20and%20activation%20details."
+            <a href="https://wa.me/918806390220?text=Hi%2C%20I%27m%20interested%20in%20RupeeCRM%20Silver%20(3%20Year%20Licence)%20at%20%E2%82%B99%2C999.%20Please%20share%20the%20purchase%20and%20activation%20details."
               target="_blank" rel="noopener noreferrer" class="btn btn-outline whatsapp-plan-btn" data-plan="Silver"
               data-duration="3 Year Licence" data-base-price="₹9,999">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                 <path
                   d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.698.077-1.748-.357-.905-.373-1.602-1.096-2.023-1.688-.046-.065-.382-.505-.382-.962 0-.457.24-.683.327-.777.086-.094.188-.118.25-.118.063 0 .125.002.179.006.057.004.133-.021.208.16.075.18.256.626.278.672.022.046.037.1.007.16-.03.06-.045.1-.09.15-.045.05-.095.113-.136.152-.045.043-.092.09-.04.179.052.09.232.383.498.62.342.305.63.4.72.445.09.045.143.037.195-.022.053-.06.226-.263.286-.353.06-.09.12-.075.203-.045.083.03.526.248.617.293.09.045.15.068.173.105.022.038.022.218-.122.623z" />
               </svg>
-              <span>Enquire on WhatsApp</span>
+              <span>Buy / Enquire via WhatsApp</span>
             </a>
           </div>
         </div>
@@ -879,18 +1116,18 @@
               </svg><span>Continuous software updates &amp; new releases</span></li>
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <polyline points="20 6 9 17 4 12" />
-              </svg><span>First-year technical assistance included</span></li>
+              </svg><span><a href="#support-guidelines" class="support-inline-link">Priority support included*</a></span></li>
           </ul>
 
           <div class="pricing-cta">
-            <a href="https://wa.me/918806390220?text=Hi%2C%20I%27m%20interested%20in%20RupeeCRM%20Gold%20Lifetime%20Licence%20priced%20at%20%E2%82%B914%2C999.%20Please%20share%20the%20purchase%20and%20activation%20details."
+            <a href="https://wa.me/918806390220?text=Hi%2C%20I%27m%20interested%20in%20RupeeCRM%20Gold%20(Lifetime%20Licence)%20at%20%E2%82%B914%2C999.%20Please%20share%20the%20purchase%20and%20activation%20details."
               target="_blank" rel="noopener noreferrer" class="btn btn-primary whatsapp-plan-btn" data-plan="Gold"
               data-duration="Lifetime Licence" data-base-price="₹14,999">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                 <path
                   d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.698.077-1.748-.357-.905-.373-1.602-1.096-2.023-1.688-.046-.065-.382-.505-.382-.962 0-.457.24-.683.327-.777.086-.094.188-.118.25-.118.063 0 .125.002.179.006.057.004.133-.021.208.16.075.18.256.626.278.672.022.046.037.1.007.16-.03.06-.045.1-.09.15-.045.05-.095.113-.136.152-.045.043-.092.09-.04.179.052.09.232.383.498.62.342.305.63.4.72.445.09.045.143.037.195-.022.053-.06.226-.263.286-.353.06-.09.12-.075.203-.045.083.03.526.248.617.293.09.045.15.068.173.105.022.038.022.218-.122.623z" />
               </svg>
-              <span>Get Gold on WhatsApp</span>
+              <span>Buy / Enquire via WhatsApp</span>
             </a>
           </div>
         </div>
@@ -944,9 +1181,9 @@
           </div>
         </div>
 
-        <!-- Subtle AMC Note (Mandatory Exact Sentence) -->
+        <!-- Subtle Support Note -->
         <p class="amc-subtle-note">
-          Optional extended technical assistance available at ₹999/year after the first year.
+          For included support durations and chargeable assistance details, see the <a href="#support-guidelines">Support Guidelines</a>.
         </p>
       </div>
     </div>
@@ -1118,27 +1355,36 @@
       <div class="about-card" style="display: block;">
         <div class="about-content" style="max-width: 100%;">
           <div style="text-align: center; margin-bottom: 24px;">
-            <span style="display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #059669; margin-bottom: 6px;">Engineering &bull; Partnership &bull; Innovation</span>
+            <span
+              style="display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #059669; margin-bottom: 6px;">Engineering
+              &bull; Partnership &bull; Innovation</span>
             <h3 style="margin: 0; font-size: 1.6rem;">Built through collaboration.</h3>
             <p class="about-text" style="margin: 8px auto 0; max-width: 600px;">
               A strategic partnership to deliver reliable and innovative business management solutions.
             </p>
           </div>
 
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-bottom: 22px;">
+          <div
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-bottom: 22px;">
             <!-- RupeeCRM (Original Logo Unchanged) -->
-            <div style="padding: 20px 18px; border-radius: 14px; border: 1px solid rgba(15, 23, 42, 0.1); background: #fff; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 12px;">
-              <img src="assets/images/logo.png" alt="RupeeCRM" style="height: 46px; width: auto; max-width: 100%; object-fit: contain;">
+            <div
+              style="padding: 20px 18px; border-radius: 14px; border: 1px solid rgba(15, 23, 42, 0.1); background: #fff; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 12px;">
+              <img src="assets/images/logo.png" alt="RupeeCRM"
+                style="height: 46px; width: auto; max-width: 100%; object-fit: contain;">
               <div>
                 <div style="font-weight: 700; font-size: 1rem; color: #0f172a;">RupeeCRM</div>
-                <span style="display: inline-block; margin-top: 6px; padding: 4px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; background: rgba(16, 185, 129, 0.14); color: #047857;">Product &amp; Platform</span>
+                <span
+                  style="display: inline-block; margin-top: 6px; padding: 4px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; background: rgba(16, 185, 129, 0.14); color: #047857;">Product
+                  &amp; Platform</span>
               </div>
             </div>
 
             <!-- Spar Software Solutions (Option 8) -->
-            <div style="padding: 20px 18px; border-radius: 14px; border: 1px solid rgba(15, 23, 42, 0.1); background: #fff; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 12px;">
+            <div
+              style="padding: 20px 18px; border-radius: 14px; border: 1px solid rgba(15, 23, 42, 0.1); background: #fff; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 12px;">
               <div style="display: flex; align-items: center; gap: 10px; height: 46px;">
-                <img src="assets/images/partners/spar-icon.svg" alt="Spar Software Solutions" style="height: 40px; width: 40px; object-fit: contain;">
+                <img src="assets/images/partners/spar-icon.svg" alt="Spar Software Solutions"
+                  style="height: 40px; width: 40px; object-fit: contain;">
                 <div style="text-align: left; line-height: 1.1;">
                   <div style="font-weight: 800; font-size: 1.08rem; color: #0f172a;">Spar</div>
                   <div style="font-weight: 600; font-size: 0.74rem; color: #0284C7;">Software Solutions</div>
@@ -1146,62 +1392,86 @@
               </div>
               <div>
                 <div style="font-weight: 700; font-size: 1rem; color: #0f172a;">Spar Software Solutions</div>
-                <span style="display: inline-block; margin-top: 6px; padding: 4px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; background: rgba(14, 165, 233, 0.14); color: #0369A1;">Development Partner</span>
+                <span
+                  style="display: inline-block; margin-top: 6px; padding: 4px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; background: rgba(14, 165, 233, 0.14); color: #0369A1;">Development
+                  Partner</span>
               </div>
             </div>
 
             <!-- Samrat M/H (Option 8) -->
-            <div style="padding: 20px 18px; border-radius: 14px; border: 1px solid rgba(15, 23, 42, 0.1); background: #fff; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 12px;">
+            <div
+              style="padding: 20px 18px; border-radius: 14px; border: 1px solid rgba(15, 23, 42, 0.1); background: #fff; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 12px;">
               <div style="display: flex; align-items: center; gap: 10px; height: 46px;">
-                <img src="assets/images/partners/samrat-icon.svg" alt="Samrat M/H" style="height: 40px; width: 40px; object-fit: contain;">
+                <img src="assets/images/partners/samrat-icon.svg" alt="Samrat M/H"
+                  style="height: 40px; width: 40px; object-fit: contain;">
                 <div style="font-weight: 800; font-size: 1.02rem; color: #0f172a;">Samrat M/H</div>
               </div>
               <div>
                 <div style="font-weight: 700; font-size: 1rem; color: #0f172a;">Samrat M/H</div>
-                <span style="display: inline-block; margin-top: 6px; padding: 4px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; background: rgba(147, 51, 234, 0.14); color: #7E22CE;">Distribution Partner</span>
+                <span
+                  style="display: inline-block; margin-top: 6px; padding: 4px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; background: rgba(147, 51, 234, 0.14); color: #7E22CE;">Distribution
+                  Partner</span>
               </div>
             </div>
           </div>
 
-          <div style="padding: 14px 18px; border-radius: 12px; background: rgba(5, 150, 105, 0.06); border: 1px solid rgba(5, 150, 105, 0.22); text-align: center; margin-bottom: 24px;">
-            <div style="font-weight: 700; font-size: 0.96rem; color: #0f172a;">Team RupeeCRM in collaboration with Spar Software Solutions &amp; Samrat M/H</div>
+          <div
+            style="padding: 14px 18px; border-radius: 12px; background: rgba(5, 150, 105, 0.06); border: 1px solid rgba(5, 150, 105, 0.22); text-align: center; margin-bottom: 24px;">
+            <div style="font-weight: 700; font-size: 0.96rem; color: #0f172a;">Team RupeeCRM in collaboration with Spar
+              Software Solutions &amp; Samrat M/H</div>
             <div style="font-size: 0.84rem; color: #475569; margin-top: 4px; font-weight: 600;">Created 2026</div>
           </div>
 
           <!-- Official Support Centre (Two-Button Start + Compact Dialog) -->
-          <div id="support-centre" style="padding: 24px; border-radius: 14px; background: #fff; border: 1px solid rgba(15, 23, 42, 0.1);">
+          <div id="support-centre"
+            style="padding: 24px; border-radius: 14px; background: #fff; border: 1px solid rgba(15, 23, 42, 0.1);">
             <div id="support-choose-step">
-              <h4 style="margin: 0 0 4px; font-size: 1.15rem; color: #0f172a;">RupeeCRM Support</h4>
-              <p style="margin: 0 0 16px; font-size: 0.9rem; color: #475569;">We're here to help you.</p>
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px 16px; margin-bottom:14px;">
+                <div>
+                  <h4 style="margin: 0 0 4px; font-size: 1.15rem; color: #0f172a;">RupeeCRM Support Centre</h4>
+                  <p style="margin: 0; font-size: 0.9rem; color: #475569;">We're here to help. Choose your preferred contact method to prepare a support message.</p>
+                </div>
+                <div style="font-size: 0.82rem; color: #475569; text-align: right;">
+                  <div>Email: <a href="mailto:rupeecrm@gmail.com" style="color:#047857; font-weight:600;">rupeecrm@gmail.com</a></div>
+                  <div>WhatsApp: <a href="https://wa.me/918806390220" target="_blank" rel="noopener noreferrer" style="color:#047857; font-weight:600;">+91 88063 90220</a></div>
+                </div>
+              </div>
               <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
                 <button type="button" class="btn btn-primary" id="support-choose-email-btn">✉️ Email Support</button>
-                <button type="button" class="btn btn-primary" id="support-choose-whatsapp-btn" style="background: #15803d; border-color: #15803d;">💬 WhatsApp Support</button>
+                <button type="button" class="btn btn-primary" id="support-choose-whatsapp-btn"
+                  style="background: #15803d; border-color: #15803d;">💬 WhatsApp Support</button>
               </div>
             </div>
 
             <form id="support-centre-form" style="display: none; flex-direction: column; gap: 12px;">
               <div style="display: flex; justify-content: space-between; align-items: center;">
                 <strong id="support-compose-title" style="font-size: 1rem; color: #0f172a;">Support Request</strong>
-                <button type="button" class="btn btn-outline" id="support-back-choose-btn" style="padding: 4px 10px; font-size: 0.82rem;">← Back</button>
+                <button type="button" class="btn btn-outline" id="support-back-choose-btn"
+                  style="padding: 4px 10px; font-size: 0.82rem;">← Back</button>
               </div>
               <div>
-                <label for="support-category" style="display:block; font-size:0.8rem; font-weight:600; margin-bottom:4px;">Issue Category</label>
-                <select id="support-category" style="width:100%; padding:10px 12px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; font-size:0.9rem;">
+                <label for="support-category"
+                  style="display:block; font-size:0.8rem; font-weight:600; margin-bottom:4px;">Issue Category</label>
+                <select id="support-category"
+                  style="width:100%; padding:10px 12px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; font-size:0.9rem;">
                   <option value="Licence renewal">Licence renewal</option>
                   <option value="EMI or payment">EMI or payment</option>
                   <option value="Forgot password/PIN">Forgot password/PIN</option>
                   <option value="Licence expired, suspended or revoked">Licence expired, suspended or revoked</option>
-                  <option value="Activation issue">Activation issue</option>
-                  <option value="Installation or update issue">Installation or update issue</option>
+                  <option value="Licence activation">Licence activation</option>
+                  <option value="Installation or update">Installation or update</option>
                   <option value="Backup or data recovery">Backup or data recovery</option>
-                  <option value="Invoice, billing or inventory issue">Invoice, billing or inventory issue</option>
+                  <option value="Invoice, billing or inventory">Invoice, billing or inventory</option>
                   <option value="Other">Other</option>
                 </select>
               </div>
               <div>
                 <label for="support-description" style="display:block; font-size:0.8rem; font-weight:600; margin-bottom:4px;">Description (Optional)</label>
-                <textarea id="support-description" rows="3" placeholder="Briefly describe how we can help..." style="width:100%; box-sizing:border-box; padding:10px 12px; border-radius:8px; border:1px solid #cbd5e1; font-size:0.9rem; font-family:inherit;"></textarea>
+                <textarea id="support-description" rows="3" placeholder="Briefly describe how we can help (do not include passwords, PINs, OTPs, licence keys, or financial records)..." style="width:100%; box-sizing:border-box; padding:10px 12px; border-radius:8px; border:1px solid #cbd5e1; font-size:0.9rem; font-family:inherit;"></textarea>
               </div>
+              <p style="margin:0; font-size:0.78rem; color:#64748B;">
+                This website does not automatically access your desktop Machine ID (MID) or local licence details. Please avoid sharing passwords, PINs, OTPs, licence keys, or business financial data.
+              </p>
               <div style="display:flex; justify-content:flex-end;">
                 <button type="submit" class="btn btn-primary" id="support-continue-btn">Continue →</button>
               </div>
@@ -1209,14 +1479,16 @@
 
             <div id="support-reachout-box" style="display:none;">
               <p style="margin:0 0 10px; font-size:0.86rem; color:#065f46; background:rgba(16,185,129,0.1); padding:10px 12px; border-radius:8px;">
-                Review or edit your message below. Your default email client or WhatsApp will open with this content pre-filled — please press Send to submit.
+                Review or edit your message below. Opening Email or WhatsApp prepares this draft in your app — please review and send it yourself to reach our team.
               </p>
-              <textarea id="support-message-preview" rows="7" style="width:100%; box-sizing:border-box; padding:10px 12px; border-radius:8px; border:1px solid #cbd5e1; font-family:ui-monospace, Menlo, monospace; font-size:0.84rem; margin-bottom:10px;"></textarea>
+              <textarea id="support-message-preview" rows="7"
+                style="width:100%; box-sizing:border-box; padding:10px 12px; border-radius:8px; border:1px solid #cbd5e1; font-family:ui-monospace, Menlo, monospace; font-size:0.84rem; margin-bottom:10px;"></textarea>
               <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:space-between; align-items:center;">
                 <button type="button" class="btn btn-outline" id="support-edit-btn">← Back</button>
                 <div style="display:flex; gap:8px; flex-wrap:wrap;">
                   <button type="button" class="btn btn-outline" id="support-copy-btn">Copy Message</button>
-                  <a href="#" class="btn btn-primary" id="support-open-channel-btn" target="_blank" rel="noopener noreferrer">Open Support App →</a>
+                  <a href="#" class="btn btn-primary" id="support-open-channel-btn" target="_blank"
+                    rel="noopener noreferrer">Open Support App →</a>
                 </div>
               </div>
             </div>
@@ -1277,17 +1549,73 @@
           <h4 class="footer-col-title">Community &amp; Support</h4>
           <ul class="footer-links">
             <li><a href="#support-centre">Support Centre</a></li>
+            <li><a href="#support-guidelines">Support Guidelines</a></li>
             <li><a href="mailto:rupeecrm@gmail.com?subject=RupeeCRM%20Support%20Request">Email Support ↗</a></li>
-            <li><a href="https://wa.me/918806390220?text=Hi%2C%20I%20would%20like%20to%20know%20more%20about%20RupeeCRM.%20Please%20share%20the%20details." target="_blank" rel="noopener noreferrer" class="whatsapp-general-btn" id="footer-whatsapp-link">WhatsApp Support ↗</a></li>
-            <li><a href="https://github.com/RanjeetYelave/Simple-Billing" target="_blank" rel="noopener noreferrer">GitHub Source Repository ↗</a></li>
-            <li><a href="https://github.com/RanjeetYelave/Simple-Billing/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Software Licence ↗</a></li>
+            <li><a
+                href="https://wa.me/918806390220?text=Hi%2C%20I%20would%20like%20to%20know%20more%20about%20RupeeCRM.%20Please%20share%20the%20details."
+                target="_blank" rel="noopener noreferrer" class="whatsapp-general-btn"
+                id="footer-whatsapp-link">WhatsApp Support ↗</a></li>
+            <li><a href="https://github.com/RanjeetYelave/Simple-Billing" target="_blank"
+                rel="noopener noreferrer">GitHub Source Repository ↗</a></li>
+            <li><a href="https://github.com/RanjeetYelave/Simple-Billing/blob/main/LICENSE" target="_blank"
+                rel="noopener noreferrer">Software Licence ↗</a></li>
           </ul>
         </div>
       </div>
 
+      <!-- Dedicated Support Guidelines Section -->
+      <section id="support-guidelines" class="footer-support-guidelines" aria-labelledby="support-guidelines-title">
+        <div class="footer-guidelines-header">
+          <h4 id="support-guidelines-title" class="footer-guidelines-title">* Support Guidelines</h4>
+          <p class="footer-guidelines-sub">Clear summary of included support, priority handling, and chargeable services.</p>
+        </div>
+
+        <div class="footer-guidelines-grid">
+          <div class="guideline-box">
+            <h5>Bronze &amp; Silver Plans</h5>
+            <ul>
+              <li>Includes 3 months of initial support starting from the date of first licence activation.</li>
+              <li>After the 3-month included period, additional assistance may be chargeable.</li>
+            </ul>
+          </div>
+
+          <div class="guideline-box">
+            <h5>Gold Plan</h5>
+            <ul>
+              <li>Includes 24/7 priority support for 3 years from the date of purchase.</li>
+              <li>Includes lifetime priority, ticket-based support from the date of purchase, continuing after the initial 3-year 24/7 period.</li>
+              <li>Gold customers receive priority handling over other licence tiers.</li>
+            </ul>
+          </div>
+
+          <div class="guideline-box">
+            <h5>Included Assistance</h5>
+            <ul>
+              <li>Installation assistance on your desktop computer.</li>
+              <li>Licence activation assistance.</li>
+            </ul>
+          </div>
+
+          <div class="guideline-box">
+            <h5>May Incur Additional Charges</h5>
+            <ul>
+              <li>Password or PIN resets and data recovery.</li>
+              <li>Customer-specific troubleshooting, operational assistance, or work requiring additional effort.</li>
+              <li>Charges depend on the activity and effort required; Gold priority support does not cover unlimited free professional services.</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="guideline-protection-note">
+          <strong>Customer Protection:</strong> Any applicable charges will be communicated and agreed with you before the work begins.
+        </p>
+      </section>
+
       <div class="footer-bottom">
-        <p>&copy; 2026 RupeeCRM. All rights reserved. Team RupeeCRM in collaboration with Spar Software Solutions &amp; Samrat M/H.</p>
-        <p class="footer-disclaimer">Prices are inclusive of GST. No-Cost EMI is subject to payment-provider terms. Core business operations run locally without internet.</p>
+        <p>&copy; 2026 RupeeCRM. All rights reserved. Team RupeeCRM in collaboration with Spar Software Solutions &amp;
+          Samrat M/H.</p>
+        <p class="footer-disclaimer">Prices are inclusive of GST. No-Cost EMI is subject to payment-provider terms. Core
+          business operations run locally without internet.</p>
       </div>
     </div>
   </footer>

@@ -17,7 +17,7 @@
     email: "rupeecrm@gmail.com",
     generalMessage: "Hi, I would like to know more about RupeeCRM. Please share the details.",
     getPlanMessage: (planName, duration, price) => {
-      return `Hi, I'm interested in RupeeCRM ${planName} ${duration} priced at ${price}. Please share the purchase and activation details.`;
+      return `Hi, I would like to enquire about RupeeCRM ${planName} (${duration}) at ${price}. Please share the next steps and activation details.`;
     },
     getWhatsAppUrl: (message) => {
       return `https://wa.me/${WHATSAPP_CONFIG.number}?text=${encodeURIComponent(message)}`;
