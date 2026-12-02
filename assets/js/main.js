@@ -13,7 +13,8 @@
   // Central WhatsApp Configuration
   // Changing the contact number here updates every WhatsApp action across the entire website
   const WHATSAPP_CONFIG = {
-    number: "918830546789", // Official customer contact number (temporary)
+    number: "918806390220", // Official customer contact number (+91 88063 90220)
+    email: "rupeecrm@gmail.com",
     generalMessage: "Hi, I would like to know more about RupeeCRM. Please share the details.",
     getPlanMessage: (planName, duration, price) => {
       return `Hi, I'm interested in RupeeCRM ${planName} ${duration} priced at ${price}. Please share the purchase and activation details.`;
@@ -304,6 +305,97 @@
     });
   }
 
+  // Official Support Centre (Simple Contact Form + Editable Reach Out Preview)
+  function initSupportCentre() {
+    const form = document.getElementById('support-centre-form');
+    if (!form) return;
+
+    const previewBox = document.getElementById('support-reachout-box');
+    const previewTextarea = document.getElementById('support-message-preview');
+    const emailBtn = document.getElementById('support-send-email-btn');
+    const whatsappBtn = document.getElementById('support-send-whatsapp-btn');
+    const editBtn = document.getElementById('support-edit-btn');
+    const copyBtn = document.getElementById('support-copy-btn');
+
+    const clean = (val) => {
+      const s = String(val || '').trim();
+      return (!s || s.toLowerCase() === 'null' || s.toLowerCase() === 'undefined') ? '' : s;
+    };
+
+    const detectOs = () => {
+      const ua = navigator.userAgent || '';
+      if (ua.includes('Mac OS X') || ua.includes('Macintosh')) return 'macOS';
+      if (ua.includes('Windows')) return 'Windows';
+      if (ua.includes('Linux')) return 'Linux';
+      return clean(navigator.platform);
+    };
+
+    const updateChannelLinks = () => {
+      const msg = previewTextarea ? previewTextarea.value : '';
+      const category = clean(document.getElementById('support-category')?.value) || 'Other';
+      const licenseId = clean(document.getElementById('support-license-id')?.value);
+      const subject = `[RupeeCRM Support] ${category}${licenseId ? ' (' + licenseId + ')' : ''}`;
+      if (emailBtn) {
+        emailBtn.href = `mailto:${WHATSAPP_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg)}`;
+      }
+      if (whatsappBtn) {
+        whatsappBtn.href = WHATSAPP_CONFIG.getWhatsAppUrl(msg);
+      }
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const category = clean(document.getElementById('support-category')?.value) || 'Other';
+      const name = clean(document.getElementById('support-name')?.value);
+      const email = clean(document.getElementById('support-email')?.value);
+      const customerNo = clean(document.getElementById('support-customer-number')?.value);
+      const licenseId = clean(document.getElementById('support-license-id')?.value);
+      const desc = clean(document.getElementById('support-description')?.value);
+      const os = detectOs();
+
+      const lines = [
+        'Hello RupeeCRM Support Team,',
+        '',
+        `Issue Category: ${category}`
+      ];
+      if (desc) lines.push(`Description: ${desc}`);
+
+      const meta = [];
+      if (name) meta.push(`Name: ${name}`);
+      if (customerNo) meta.push(`Customer Number: ${customerNo}`);
+      if (email) meta.push(`Registered Email: ${email}`);
+      if (licenseId) meta.push(`Licence ID: ${licenseId}`);
+      if (os) meta.push(`Operating System: ${os}`);
+      if (meta.length > 0) {
+        lines.push('', '--- System & Account Details ---', ...meta);
+      }
+      lines.push('', 'Sent via RupeeCRM Official Website Support Centre');
+
+      if (previewTextarea) previewTextarea.value = lines.join('\n');
+      updateChannelLinks();
+      form.style.display = 'none';
+      if (previewBox) previewBox.style.display = 'block';
+    });
+
+    if (previewTextarea) {
+      previewTextarea.addEventListener('input', updateChannelLinks);
+    }
+    if (editBtn) {
+      editBtn.addEventListener('click', () => {
+        if (previewBox) previewBox.style.display = 'none';
+        form.style.display = 'block';
+      });
+    }
+    if (copyBtn && previewTextarea) {
+      copyBtn.addEventListener('click', () => {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(previewTextarea.value);
+          showToast('Support message copied to clipboard!');
+        }
+      });
+    }
+  }
+
   // Mobile Navigation Hamburger Toggle
   function initMobileNav() {
     const toggle = document.querySelector('.nav-toggle');
@@ -330,6 +422,7 @@
     initShowcaseTabs();
     initPricingEMI();
     initWhatsAppIntegration();
+    initSupportCentre();
     initMobileNav();
     loadReleaseMetadata();
   });

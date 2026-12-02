@@ -3,7 +3,8 @@
 Official product introduction, business workflow showcase, and software distribution website for **RupeeCRM**.
 
 - **Live Website:** [https://ranjeetyelave.github.io/rupeecrm-downloads/](https://ranjeetyelave.github.io/rupeecrm-downloads/)
-- **Author & Developer:** [Ranjeet Yelave](https://github.com/RanjeetYelave)
+- **Development Credits:** Team RupeeCRM in collaboration with Spar Software Solutions – 2026
+- **Official Support:** `rupeecrm@gmail.com` · WhatsApp `+91 88063 90220`
 - **Source Application Repository:** [https://github.com/RanjeetYelave/Simple-Billing](https://github.com/RanjeetYelave/Simple-Billing)
 - **Production Releases:** [https://github.com/RanjeetYelave/Simple-Billing/releases](https://github.com/RanjeetYelave/Simple-Billing/releases)
 
@@ -14,7 +15,7 @@ Official product introduction, business workflow showcase, and software distribu
 - **Direct Binary Downloads:** Primary download buttons directly download actual installer binaries (`RupeeCRM-Setup-1.0.400-x64.exe` and `RupeeCRM-1.0.400-arm64.dmg`) without navigating through GitHub release HTML pages.
 - **Customer-Facing Business Language:** Tailored for Indian retailers, wholesalers, distributors, and traders. Zero developer jargon; clear explanations of GST invoicing, customer Khata, stock control, purchase orders, and demand forecasting.
 - **Comprehensive Product Showcase:** Explores all 9 core business workflows with 19 genuine application screenshots captured directly from the live desktop application running synthetic demo trade data.
-- **Developer Attribution:** Prominently acknowledges creator **Ranjeet Yelave** with direct links to his GitHub profile across the header, about section, and footer.
+- **Developer Attribution:** Credits **Team RupeeCRM in collaboration with Spar Software Solutions – 2026**.
 - **Emerald SaaS Visual Design:** Professional commercial styling with canonical RupeeCRM brand colors (`#16845B`), Plus Jakarta Sans typography, glassmorphism, responsive mobile layouts, and high-contrast readability.
 - **Dynamic Platform Detection:** Automatically identifies client OS (Windows / macOS) and highlights the corresponding installer.
 - **Automated Releases Sync:** Pre-build script (`scripts/update-releases.py`) queries the GitHub Releases API of `RanjeetYelave/Simple-Billing`, parses desktop installer binaries (`.exe` and `.dmg`), extracts SHA-256 checksums, and compiles `data/releases.json`.
@@ -86,5 +87,5 @@ Open `http://localhost:8000` in your web browser.
 
 ## License
 
-Copyright © 2026 RupeeCRM. Designed & Developed by [Ranjeet Yelave](https://github.com/RanjeetYelave).
+Copyright © 2026 RupeeCRM. Team RupeeCRM in collaboration with Spar Software Solutions – 2026.
 Distributed under the MIT License.
