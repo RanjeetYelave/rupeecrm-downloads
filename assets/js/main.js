@@ -305,17 +305,23 @@
     });
   }
 
-  // Official Support Centre (Simple Contact Form + Editable Reach Out Preview)
+  // Official Support Centre (Two-Button Start + Compact Dialog + Editable Preview)
   function initSupportCentre() {
+    const chooseStep = document.getElementById('support-choose-step');
     const form = document.getElementById('support-centre-form');
-    if (!form) return;
-
     const previewBox = document.getElementById('support-reachout-box');
+    if (!chooseStep || !form || !previewBox) return;
+
+    const chooseEmailBtn = document.getElementById('support-choose-email-btn');
+    const chooseWhatsappBtn = document.getElementById('support-choose-whatsapp-btn');
+    const backChooseBtn = document.getElementById('support-back-choose-btn');
+    const composeTitle = document.getElementById('support-compose-title');
     const previewTextarea = document.getElementById('support-message-preview');
-    const emailBtn = document.getElementById('support-send-email-btn');
-    const whatsappBtn = document.getElementById('support-send-whatsapp-btn');
+    const openChannelBtn = document.getElementById('support-open-channel-btn');
     const editBtn = document.getElementById('support-edit-btn');
     const copyBtn = document.getElementById('support-copy-btn');
+
+    let selectedChannel = 'email';
 
     const clean = (val) => {
       const s = String(val || '').trim();
@@ -330,61 +336,76 @@
       return clean(navigator.platform);
     };
 
-    const updateChannelLinks = () => {
+    const showStep = (step) => {
+      chooseStep.style.display = step === 'choose' ? 'block' : 'none';
+      form.style.display = step === 'compose' ? 'flex' : 'none';
+      previewBox.style.display = step === 'review' ? 'block' : 'none';
+    };
+
+    const updateChannelLink = () => {
       const msg = previewTextarea ? previewTextarea.value : '';
       const category = clean(document.getElementById('support-category')?.value) || 'Other';
-      const licenseId = clean(document.getElementById('support-license-id')?.value);
-      const subject = `[RupeeCRM Support] ${category}${licenseId ? ' (' + licenseId + ')' : ''}`;
-      if (emailBtn) {
-        emailBtn.href = `mailto:${WHATSAPP_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg)}`;
-      }
-      if (whatsappBtn) {
-        whatsappBtn.href = WHATSAPP_CONFIG.getWhatsAppUrl(msg);
+      if (!openChannelBtn) return;
+      if (selectedChannel === 'whatsapp') {
+        openChannelBtn.href = WHATSAPP_CONFIG.getWhatsAppUrl(msg.slice(0, 3500));
+        openChannelBtn.textContent = 'Open WhatsApp →';
+        openChannelBtn.style.background = '#15803d';
+        openChannelBtn.style.borderColor = '#15803d';
+        openChannelBtn.target = '_blank';
+      } else {
+        const subject = `RupeeCRM Support Request - ${category}`;
+        openChannelBtn.href = `mailto:${WHATSAPP_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg)}`;
+        openChannelBtn.textContent = 'Open Email App →';
+        openChannelBtn.style.background = '';
+        openChannelBtn.style.borderColor = '';
+        openChannelBtn.removeAttribute('target');
       }
     };
+
+    if (chooseEmailBtn) {
+      chooseEmailBtn.addEventListener('click', () => {
+        selectedChannel = 'email';
+        if (composeTitle) composeTitle.textContent = 'Email Support Request';
+        showStep('compose');
+      });
+    }
+    if (chooseWhatsappBtn) {
+      chooseWhatsappBtn.addEventListener('click', () => {
+        selectedChannel = 'whatsapp';
+        if (composeTitle) composeTitle.textContent = 'WhatsApp Support Request';
+        showStep('compose');
+      });
+    }
+    if (backChooseBtn) {
+      backChooseBtn.addEventListener('click', () => showStep('choose'));
+    }
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const category = clean(document.getElementById('support-category')?.value) || 'Other';
-      const name = clean(document.getElementById('support-name')?.value);
-      const email = clean(document.getElementById('support-email')?.value);
-      const customerNo = clean(document.getElementById('support-customer-number')?.value);
-      const licenseId = clean(document.getElementById('support-license-id')?.value);
       const desc = clean(document.getElementById('support-description')?.value);
       const os = detectOs();
 
       const lines = [
         'Hello RupeeCRM Support Team,',
         '',
-        `Issue Category: ${category}`
+        `Issue Category: ${category}`,
+        `Channel: ${selectedChannel === 'whatsapp' ? 'WhatsApp' : 'Email'}`
       ];
       if (desc) lines.push(`Description: ${desc}`);
-
-      const meta = [];
-      if (name) meta.push(`Name: ${name}`);
-      if (customerNo) meta.push(`Customer Number: ${customerNo}`);
-      if (email) meta.push(`Registered Email: ${email}`);
-      if (licenseId) meta.push(`Licence ID: ${licenseId}`);
-      if (os) meta.push(`Operating System: ${os}`);
-      if (meta.length > 0) {
-        lines.push('', '--- System & Account Details ---', ...meta);
-      }
-      lines.push('', 'Sent via RupeeCRM Official Website Support Centre');
+      if (os) lines.push('', `Operating System: ${os}`);
+      lines.push('', 'Sent via RupeeCRM Official Website');
 
       if (previewTextarea) previewTextarea.value = lines.join('\n');
-      updateChannelLinks();
-      form.style.display = 'none';
-      if (previewBox) previewBox.style.display = 'block';
+      updateChannelLink();
+      showStep('review');
     });
 
     if (previewTextarea) {
-      previewTextarea.addEventListener('input', updateChannelLinks);
+      previewTextarea.addEventListener('input', updateChannelLink);
     }
     if (editBtn) {
-      editBtn.addEventListener('click', () => {
-        if (previewBox) previewBox.style.display = 'none';
-        form.style.display = 'block';
-      });
+      editBtn.addEventListener('click', () => showStep('compose'));
     }
     if (copyBtn && previewTextarea) {
       copyBtn.addEventListener('click', () => {
